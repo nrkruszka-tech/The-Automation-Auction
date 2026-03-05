@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: only light;
+  --company-accent-50: #eff6ff;
+  --company-accent-100: #dbeafe;
+  --company-accent-200: #bfdbfe;
+  --company-accent-500: #3b82f6;
+  --company-accent-700: #1d4ed8;
+  --company-accent-glow: rgba(59, 130, 246, 0.24);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-sans), "Avenir Next", "Nunito Sans", sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), "Avenir Next", "Nunito Sans", sans-serif;
+}
+
+.app-wrap {
+  position: relative;
+  min-height: 100vh;
+  background-color: #f8fafc;
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  isolation: isolate;
+}
+
+.app-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 15% 0%, var(--company-accent-glow), transparent 45%),
+    radial-gradient(circle at 90% 5%, rgba(15, 23, 42, 0.08), transparent 38%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-wrap > * {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-panel {
+  border: 1px solid var(--company-accent-200);
+  background: linear-gradient(135deg, var(--company-accent-50), #ffffff 62%);
+}
+
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--company-accent-200);
+  background: var(--company-accent-100);
+  color: var(--company-accent-700);
+  font-weight: 700;
+}
+
+.theme-label {
+  color: var(--company-accent-700);
+}
+
+.theme-kpi {
+  border: 1px solid var(--company-accent-200);
+  background: linear-gradient(160deg, #ffffff, var(--company-accent-50));
+}
+
+.theme-outline-btn {
+  border-color: var(--company-accent-200);
+  color: var(--company-accent-700);
+  background: var(--company-accent-50);
+}
+
+.theme-outline-btn:hover {
+  background: var(--company-accent-100);
+}
+
+.theme-solid-btn {
+  color: #ffffff;
+  background: var(--company-accent-700);
+}
+
+.theme-solid-btn:hover {
+  background: var(--company-accent-500);
+}
+
+.tech-card {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+  transition: transform 160ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--company-accent-200);
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.12);
+}
+
+.tech-card[data-selected="true"] {
+  border-color: var(--company-accent-500);
+  box-shadow: 0 10px 30px var(--company-accent-glow);
+}
+
+.tech-price {
+  border: 1px solid var(--company-accent-200);
+  background: var(--company-accent-50);
+  color: var(--company-accent-700);
+}
+
+.theme-side-panel {
+  border: 1px solid var(--company-accent-200);
+  background: linear-gradient(160deg, #ffffff, var(--company-accent-50));
+}
+
+.theme-modal {
+  border: 1px solid var(--company-accent-200);
+  background: linear-gradient(165deg, #ffffff, var(--company-accent-50));
+}
